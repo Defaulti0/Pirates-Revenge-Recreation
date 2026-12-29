@@ -1,7 +1,7 @@
 {
     "dotnet.defaultSolution": "Pirate Revenge.sln",
     "dotnet.dotnetPath": "c:/program files/dotnet/dotnet.exe",
-    "dotrush.roslyn.dotnetSdkDirectory": "c:/program files/dotnet/sdk/6.0.428",
+    "dotrush.roslyn.dotnetSdkDirectory": "c:/program files/dotnet/sdk/11.0.101",
     "dotrush.msbuildProperties": {
         "DefineConstants": "UNITY_EDITOR"
     },
