@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class Boss1EnemyController : MonoBehaviour
 {
@@ -8,7 +9,6 @@ public class Boss1EnemyController : MonoBehaviour
     [SerializeField] private Transform rightFirePoint;
     
     private float nextFireTime = 0.0f;
-    private float fireCooldown = 0.0f;
 
     // Set up attack patterns, such only one of them is active at a time
     // left to right pattern
@@ -38,9 +38,11 @@ public class Boss1EnemyController : MonoBehaviour
         Shoot(rightFirePoint, nextFireTime);
     }
 
-    // only middle lane
-    void center() {
-        Shoot(centerFirePoint, nextFireTime);
+    // middle lane 3
+    void center3() {
+        for (int i = 0; i <= 2; i++) {
+            Shoot(centerFirePoint, nextFireTime + i);
+        };
     }
 
     // left lane 3
@@ -57,19 +59,35 @@ public class Boss1EnemyController : MonoBehaviour
         };
     }
 
+    /*
+    === Coroutine (best for complex) ===
+    StartCoroutine(DoSomething());
+    
+    === Invoke (simple delay) ===
+    Invoke("DoSomething", 2f);
+    
+    === Update timer (manual) ===
+    float timer = 0;
+    
+    void Update() { 
+        timer += Time.deltaTime;
+        if (timer > 2f) {
+            DoSomething(); 
+        }
+    }
+    */
+
 
     // Update is called once per frame
-    void Update() {
-        SelectAttack();
+    void Start() {
+        StartCoroutine(SelectAttack());
     }
 
-    void SelectAttack() {
-        int attackType = Random.Range(0, 7);
-        fireCooldown = Random.Range(3.0f, 5.0f);
-        
-        fireCooldown -= Time.time;
+    IEnumerator SelectAttack() {
+        while (true){
+            int attackType = Random.Range(0, 6);
+            float attackTime = Random.Range(2.0f, 5.0f);
 
-        if (fireCooldown <= 0.0f){
             switch (attackType)
             {
                 case 0:
@@ -85,7 +103,7 @@ public class Boss1EnemyController : MonoBehaviour
                     leftRight();
                     break;
                 case 4:
-                    center();
+                    center3();
                     break;
                 case 5:
                     left3();
@@ -94,6 +112,8 @@ public class Boss1EnemyController : MonoBehaviour
                     right3();
                     break;
             }
+
+            yield return new WaitForSeconds(attackTime);
         }
     }
 
