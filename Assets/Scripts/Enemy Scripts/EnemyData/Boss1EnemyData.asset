@@ -17,5 +17,5 @@ MonoBehaviour:
   movementSpeed: 10
   score: 1000
   projectilePrefab: {fileID: 7946317362074045098, guid: 02937d2c1d787994b94155f28ab10159, type: 3}
-  fireRate: 1
+  fireRate: 0.5
   variationColor: {r: 1, g: 0, b: 0, a: 1}
