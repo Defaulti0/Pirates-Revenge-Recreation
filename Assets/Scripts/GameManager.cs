@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private GameObject gameOverUI = null;
+    [SerializeField] private GameObject bossHUD = null;
+    [SerializeField] private GameObject winUI = null;
 
     public static GameManager Instance { get; private set; }
 
@@ -24,12 +26,25 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         gameOverUI.SetActive(false);
+        bossHUD.SetActive(false);
+        winUI.SetActive(false);
         Time.timeScale = 1f;
     }
 
     public void TriggerGameOver()
     {
         gameOverUI.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    public void TriggerBossHud()
+    {
+        bossHUD.SetActive(true);
+    }
+
+    public void TriggerWin()
+    {
+        winUI.SetActive(true);
         Time.timeScale = 0f;
     }
 

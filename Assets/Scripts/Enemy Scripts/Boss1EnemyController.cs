@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class Boss1EnemyController : MonoBehaviour
 {
@@ -7,22 +7,28 @@ public class Boss1EnemyController : MonoBehaviour
     [SerializeField] private Transform centerFirePoint;
     [SerializeField] private Transform leftFirePoint;
     [SerializeField] private Transform rightFirePoint;
-    
+
+
     private float nextFireTime = 0.0f;
     private float timer = 0.0f;
 
-    void OnDestroy() {
+    void OnDestroy()
+    {
         StopAllCoroutines();
     }
 
     // Set up attack patterns, such only one of them is active at a time
     // left to right pattern
-    void ltr(){
-        Transform[] fireList = {leftFirePoint, centerFirePoint, rightFirePoint};
+    void Ltr()
+    {
+        Transform[] fireList = { leftFirePoint, centerFirePoint, rightFirePoint };
 
-        if (timer < nextFireTime) {
+        if (timer < nextFireTime)
+        {
             timer += Time.deltaTime;
-        } else {
+        }
+        else
+        {
             StartCoroutine(
                 SequentialFire(fireList)
             );
@@ -30,30 +36,41 @@ public class Boss1EnemyController : MonoBehaviour
     }
 
     // right to left pattern
-    void rtl() {
-        Transform[] fireList = {rightFirePoint, centerFirePoint, leftFirePoint};
+    void rtl()
+    {
+        Transform[] fireList = { rightFirePoint, centerFirePoint, leftFirePoint };
 
-        if (timer < nextFireTime) {
+        if (timer < nextFireTime)
+        {
             timer += Time.deltaTime;
-        } else {
+        }
+        else
+        {
             StartCoroutine(
                 SequentialFire(fireList)
             );
         }
     }
-    
+
     // simultaneous lanes
-    void simultaneous() {
+
+    void simultaneous()
+    {
         Shoot(leftFirePoint, nextFireTime);
         Shoot(centerFirePoint, nextFireTime);
         Shoot(rightFirePoint, nextFireTime);
     }
-    
+
     // only left and right lanes
-    void leftRight() {
-        if (timer < nextFireTime) {
+
+    void leftRight()
+    {
+        if (timer < nextFireTime)
+        {
             timer += Time.deltaTime;
-        } else {
+        }
+        else
+        {
             StartCoroutine(
                 BurstFire(leftFirePoint, nextFireTime)
             );
@@ -64,10 +81,14 @@ public class Boss1EnemyController : MonoBehaviour
     }
 
     // middle lane 3
-    void center3() {
-        if (timer < nextFireTime) {
+    void center3()
+    {
+        if (timer < nextFireTime)
+        {
             timer += Time.deltaTime;
-        } else {
+        }
+        else
+        {
             StartCoroutine(
                 BurstFire(centerFirePoint, nextFireTime)
             );
@@ -75,10 +96,14 @@ public class Boss1EnemyController : MonoBehaviour
     }
 
     // left lane 3
-    void left3() {
-        if (timer < nextFireTime) {
+    void left3()
+    {
+        if (timer < nextFireTime)
+        {
             timer += Time.deltaTime;
-        } else {
+        }
+        else
+        {
             StartCoroutine(
                 BurstFire(leftFirePoint, nextFireTime)
             );
@@ -86,10 +111,14 @@ public class Boss1EnemyController : MonoBehaviour
     }
 
     // right lane 3
-    void right3() {
-        if (timer < nextFireTime) {
+    void right3()
+    {
+        if (timer < nextFireTime)
+        {
             timer += Time.deltaTime;
-        } else {
+        }
+        else
+        {
             StartCoroutine(
                 BurstFire(rightFirePoint, nextFireTime)
             );
@@ -115,21 +144,24 @@ public class Boss1EnemyController : MonoBehaviour
     */
 
     // Update is called once per frame
-    void Start() {
+    void Start()
+    {
         StartCoroutine(
             SelectAttack()
         );
     }
 
-    IEnumerator SelectAttack() {
-        while (true){
+    IEnumerator SelectAttack()
+    {
+        while (true)
+        {
             int attackType = Random.Range(0, 6);
             float attackTime = Random.Range(0.5f, 3.0f);
 
             switch (attackType)
             {
                 case 0:
-                    ltr();
+                    Ltr();
                     break;
                 case 1:
                     rtl();
@@ -155,27 +187,34 @@ public class Boss1EnemyController : MonoBehaviour
         }
     }
 
-    void SpawnBullet(Transform fireLoc){
+    void SpawnBullet(Transform fireLoc)
+    {
         Instantiate(enemyData.projectilePrefab, fireLoc.position,
                          fireLoc.rotation);
     }
 
-    void Shoot(Transform fireLoc, float fireTime) {
-        if (Time.time >= fireTime) {
+    void Shoot(Transform fireLoc, float fireTime)
+    {
+        if (Time.time >= fireTime)
+        {
             SpawnBullet(fireLoc);
             fireTime = Time.time + enemyData.fireRate;
         }
     }
 
-    IEnumerator BurstFire(Transform fireLoc, float fireTime){
-        for (int i = 0; i <= 2; i++){
+    IEnumerator BurstFire(Transform fireLoc, float fireTime)
+    {
+        for (int i = 0; i <= 2; i++)
+        {
             SpawnBullet(fireLoc);
             yield return new WaitForSeconds(0.2f);
         }
     }
 
-    IEnumerator SequentialFire(Transform[] fireLocList){
-        for (int i = 0; i <= fireLocList.Length - 1; i++){
+    IEnumerator SequentialFire(Transform[] fireLocList)
+    {
+        for (int i = 0; i <= fireLocList.Length - 1; i++)
+        {
             SpawnBullet(fireLocList[i]);
             yield return new WaitForSeconds(0.2f);
         }

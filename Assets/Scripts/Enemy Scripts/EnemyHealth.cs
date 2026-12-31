@@ -21,11 +21,13 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             {
                 meshRenderer.material.color = enemyData.variationColor;
             }
-        } else {
+        }
+        else
+        {
             Debug.Log("EnemyData is not assigned to this enemy! Using default values.");
 
             currentHealth = 100;
-            
+
             MeshRenderer meshRenderer = GetComponent<MeshRenderer>();
             if (meshRenderer != null)
             {

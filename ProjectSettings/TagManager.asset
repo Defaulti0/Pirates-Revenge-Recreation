@@ -8,6 +8,7 @@ TagManager:
   - Enemy
   - Side To Side
   - Destroy
+  - Boss
   layers:
   - Default
   - TransparentFX
